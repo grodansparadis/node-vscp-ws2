@@ -1,6 +1,6 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](http://choosealicense.com/licenses/mit/)
 
-<img src="https://raw.githubusercontent.com/grodansparadis/node-vscp-ws2/main/logo.png" width="100">
+<img src="https://raw.githubusercontent.com/grodansparadis/node-vscp-ws2/master/logo.png" width="100">
 
 # node-vscp-ws2
 

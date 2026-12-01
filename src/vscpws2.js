@@ -141,6 +141,7 @@ function eventToWs2Obj(ev, legacyKeys) {
           ev.datetime.toISOString() :
           new Date().toISOString(),
       vscpTimeStamp: ev.timestamp || 0,
+      timestamp_ns: timestampNs,
       vscpClass: ev.vscpclass,
       vscpType: ev.vscptype,
       vscpGuid: ev.guid,
@@ -244,7 +245,7 @@ class Client extends events.EventEmitter {
    * @param {boolean} [options.legacyEventKeys] - Send events with
    *     the legacy vscpHead/vscpClass/... JSON key names (default:
    *     false). Enable for old servers that only accept the
-   *     legacy names.
+   *     legacy names. timestamp_ns is always sent as well.
    */
   constructor(options) {
     super();
@@ -450,7 +451,11 @@ class Client extends events.EventEmitter {
 
     let msg;
     try {
-      msg = JSON.parse(str);
+      // A numeric timestamp_ns is quoted first so that JSON.parse does
+      // not round it (it does not fit in a double)
+      msg = JSON.parse(str.replace(
+          /("(?:timestamp_ns|timeStamp_ns|vscpTimeStamp_ns)"\s*:\s*)(\d+)/g,
+          '$1"$2"'));
     } catch (err) {
       this.emit('error', new Error('Failed to parse ws2 message: ' + str));
       return;

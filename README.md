@@ -105,7 +105,7 @@ Creates a client. All options can alternatively be passed to `connect()`.
 | `password` | `''` | Password. |
 | `vscpkey` | `''` | Shared secret key as hex string (32 hex characters for AES-128). |
 | `timeout` | `5000` | Command/connect response timeout in milliseconds. |
-| `legacyEventKeys` | `false` | Send events with the legacy `vscpHead`/`vscpClass`/... JSON key names. Enable for old servers that only accept the legacy names. |
+| `legacyEventKeys` | `false` | Send events with the legacy `vscpHead`/`vscpClass`/... JSON key names. Enable for old servers that only accept the legacy names. `timestamp_ns` is always sent as well. |
 
 ### client.connect([options])
 
@@ -141,7 +141,7 @@ Sends a VSCP event as a ws2 event frame
 
 * a [vscp.Event](https://github.com/grodansparadis/node-vscp) object,
 * an options object accepted by the `vscp.Event` constructor (an additional `note` field is passed through),
-* an event string on the form `head,class,type,obid,datetime,timestamp,guid,data...`.
+* an event string on the form `head,class,type,obid,,timestamp_ns,guid,data...` (the legacy form `head,class,type,obid,datetime,timestamp,guid,data...` is also accepted).
 
 Resolves on a positive reply, rejects with an `Error` (carrying `errCode`/`errStr`) on a negative reply.
 
@@ -154,7 +154,7 @@ await client.sendEvent({
 });
 ```
 
-By default events are sent with the modern JSON key names (`head`, `obid`, `timestamp_ns`, `class`, `type`, `guid`, `data`, `note`). Set the `legacyEventKeys` option to use the legacy `vscpHead`/`vscpObId`/`vscpDateTime`/`vscpTimeStamp`/`vscpClass`/`vscpType`/`vscpGuid`/`vscpData`/`vscpNote` names instead. Received events are accepted in both forms.
+By default events are sent with the modern JSON key names (`head`, `obid`, `timestamp_ns`, `class`, `type`, `guid`, `data`, `note`). Set the `legacyEventKeys` option to use the legacy `vscpHead`/`vscpObId`/`vscpDateTime`/`vscpTimeStamp`/`vscpClass`/`vscpType`/`vscpGuid`/`vscpData`/`vscpNote` names instead; `timestamp_ns` is sent with them as well. Received events are accepted in both forms, with the time as `timestamp_ns` (a hex or decimal string, or a number; a number keeps its full precision) or as the legacy `datetime`/`timestamp`.
 
 ### client.setFilter(filter)
 

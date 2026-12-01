@@ -5,8 +5,12 @@ Add each change under **Unreleased** when it is made. When a release is
 tagged, rename **Unreleased** to the version and date, and start a new
 **Unreleased** section above it.
 
-## Unreleased
+## v1.0.0 - 2026-12-01
 
+- Depends on node-vscp ^1.3.3.
+- `timestamp_ns` is always sent, also with `legacyEventKeys`.
+- A numeric `timestamp_ns` in a received event keeps its full
+  precision (it was rounded by `JSON.parse`).
 - Added ws2 websocket client implementation (src/vscpws2.js) with
   promise based API, automatic AES-128 challenge/response
   authentication, event emitter interface and full command set

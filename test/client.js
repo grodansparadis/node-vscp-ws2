@@ -50,6 +50,30 @@ describe('event conversion', function() {
     assert.ok('string' === typeof obj.vscpDateTime);
   });
 
+  it('should always send timestamp_ns, also with legacy key names',
+     function() {
+       const ev = new vscp.Event(
+           {vscpclass: 20, vscptype: 3, timestamp_ns: 1796083200123456789n});
+       const obj = Client.eventToWs2Obj(ev, true);
+       assert.strictEqual(obj.timestamp_ns, '0x18ecf8278a67cd15');
+     });
+
+  it('should keep the precision of a numeric timestamp_ns', function() {
+    const client = new Client();
+    let got = null;
+    client.on('event', (ev) => {
+      got = ev;
+    });
+    client._onMessage(
+        '{"type":"E","event":{"head":0,"obid":0,' +
+        '"timestamp_ns":1796083200123456789,"class":10,"type":6,' +
+        '"guid":"FF:FF:FF:FF:FF:FF:FF:F5:00:00:00:00:00:02:00:00",' +
+        '"data":[1,2,3]}}');
+    assert.ok(got);
+    assert.strictEqual(got.timestamp_ns, 1796083200123456789n);
+    assert.strictEqual(got.vscpclass, 10);
+  });
+
   it('should convert a modern ws2 event object to a vscp.Event', function() {
     const ev = Client.ws2ObjToEvent({
       head: 0,

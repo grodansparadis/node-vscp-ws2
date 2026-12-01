@@ -34,7 +34,7 @@
   },
   "homepage": "https://github.com/grodansparadis/node-vscp-ws2#readme",
   "dependencies": {
-    "node-vscp": "^1.3.1",
+    "node-vscp": "^1.3.3",
     "ws": "^8.19.0"
   },
   "devDependencies": {
